@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIPHER PULSE | Precision Number Guessing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <main class="game-container">
+        <header class="game-header">
+            <span class="badge">SYSTEM ACTIVE</span>
+            <h1>CIPHER <span>PULSE</span></h1>
+            <p class="subtitle">Crack the hidden frequency between <strong id="range-text">1 and 100</strong></p>
+        </header>
+
+        <div class="difficulty-selector">
+            <button class="diff-btn active" data-max="50" data-attempts="7">Easy (1-50)</button>
+            <button class="diff-btn" data-max="100" data-attempts="10">Pro (1-100)</button>
+            <button class="diff-btn" data-max="500" data-attempts="12">Elite (1-500)</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-box">
+                <span class="stat-label">ATTEMPTS LEFT</span>
+                <span class="stat-value" id="attempts-left">7</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">BEST SCORE</span>
+                <span class="stat-value" id="best-score">-</span>
+            </div>
+        </div>
+
+        <div class="feedback-card" id="feedback-box">
+            <p id="feedback-text">Awaiting your first signal...</p>
+        </div>
+
+        <form id="guess-form" class="input-group">
+            <input 
+                type="number" 
+                id="guess-input" 
+                placeholder="Enter number..." 
+                autocomplete="off" 
+                required
+            >
+            <button type="submit" id="submit-btn">DECODE</button>
+        </form>
+
+        <div class="history-section">
+            <span class="history-label">SIGNAL LOG:</span>
+            <div class="guess-pills" id="guess-history"></div>
+        </div>
+
+        <button id="restart-btn" class="restart-btn hidden">INITIALIZE NEW CIPHER</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
